@@ -17,13 +17,13 @@ app.get("/", (req, res) => {
   res.json({ message: "Flower Shop API is running!", status: "ok" });
 });
 
-app.use("/api/users", require("./routes/userRoutes"));
-app.use("/api/products", require("./routes/productRoutes"));
-app.use("/api/categories", require("./routes/categoryRoutes"));
-app.use("/api/cart", require("./routes/cartRoutes"));
-app.use("/api/orders", require("./routes/orderRoutes"));
-app.use("/api/reviews", require("./routes/reviewRoutes"));
-app.use("/api/payments", require("./routes/paymentRoutes"));
+app.use("/api/users", require("./router/userRoutes"));
+app.use("/api/products", require("./router/productRoutes"));
+app.use("/api/categories", require("./router/categoryRoutes"));
+app.use("/api/cart", require("./router/cartRoutes"));
+app.use("/api/orders", require("./router/orderRoutes"));
+app.use("/api/reviews", require("./router/reviewRoutes"));
+app.use("/api/payments", require("./router/paymentRoutes"));
 
 app.use((req, res) => {
   res.status(404).json({ message: `Route not found: ${req.method} ${req.originalUrl}` });
