@@ -89,11 +89,9 @@ Install the following before running the project:
 If you have not downloaded the project yet, clone your GitHub repository:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/YOUR-REPOSITORY.git
-cd YOUR-REPOSITORY
+git clone https://github.com/Paul0205333/Flower-Shop.git
+cd Flower-Shop
 ```
-
-Replace `YOUR-USERNAME` and `YOUR-REPOSITORY` with your GitHub username and repository name.
 
 If you already cloned the repository and want to get the latest changes:
 
@@ -112,19 +110,8 @@ cd backend
 npm install
 ```
 
-Create a `.env` file inside the `backend` directory by copying `.env.example`.
+Create a `.env` file inside the `backend`
 
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-**macOS / Linux:**
-
-```bash
-cp .env.example .env
-```
 
 Update `backend/.env`:
 
@@ -166,19 +153,7 @@ cd frontend
 npm install
 ```
 
-Create `frontend/.env` from `.env.example`.
-
-**Windows PowerShell:**
-
-```powershell
-Copy-Item .env.example .env
-```
-
-**macOS / Linux:**
-
-```bash
-cp .env.example .env
-```
+Create `frontend/.env` 
 
 Set the API URL in `frontend/.env`:
 
@@ -303,6 +278,13 @@ npm run preview
 - User deletion also removes that user's cart. Review and order cleanup for deleted users is not implemented as a complete account-erasure workflow.
 - The payment module records payment method and payment status in the application. The current project does not include a live payment gateway integration.
 - This project is intended as a learning and development application. Review security, validation, deployment configuration, image storage, and payment integration before using it in production.
+
+## Author
+
+**Paul**
+
+- GitHub: [@Paul0205333](https://github.com/Paul0205333)
+- Project: [Mayumi Flowers](https://github.com/Paul0205333/Flower-Shop)
 
 ## License
 
