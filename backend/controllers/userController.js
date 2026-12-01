@@ -78,3 +78,38 @@ exports.updateProfile = async (req, res) => {
     res.status(400).json({ message: "Unable to update profile.", error: error.message });
   }
 };
+
+
+// Administrator-only user directory and deletion endpoints.
+exports.getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find().select("-password").sort({ createdAt: -1 });
+    res.json({ users });
+  } catch (error) {
+    res.status(500).json({ message: "Unable to retrieve users.", error: error.message });
+  }
+};
+
+exports.deleteUser = async (req, res) => {
+  try {
+    if (req.params.id === req.user._id.toString()) {
+      return res.status(400).json({ message: "You cannot delete your own administrator account." });
+    }
+    const user = await User.findById(req.params.id);
+    if (!user) return res.status(404).json({ message: "User not found." });
+
+    if (user.role === "admin") {
+      const adminCount = await User.countDocuments({ role: "admin" });
+      if (adminCount <= 1) {
+        return res.status(409).json({ message: "The last administrator account cannot be deleted." });
+      }
+    }
+
+    await User.findByIdAndDelete(user._id);
+    // Remove the deleted user's cart as well, so orphaned cart data is not left behind.
+    await require("../models/cart").deleteOne({ user: user._id });
+    res.json({ message: "User deleted successfully." });
+  } catch (error) {
+    res.status(400).json({ message: "Unable to delete user.", error: error.message });
+  }
+};
