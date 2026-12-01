@@ -56,7 +56,7 @@ mayumi-flowers/
 │   ├── middleware/      # Authentication and role authorization
 │   ├── models/          # Mongoose schemas
 │   ├── router/          # Express API routes
-│   ├── .env.example
+│   ├── .env
 │   └── server.js
 │
 ├── frontend/
@@ -68,7 +68,7 @@ mayumi-flowers/
 │   │   ├── pages/       # Cart, Checkout, Profile
 │   │   ├── App.jsx
 │   │   └── main.jsx
-│   ├── .env.example
+│   ├── .env
 │   └── package.json
 │
 └── README.md
